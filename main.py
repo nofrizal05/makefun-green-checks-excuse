@@ -18,6 +18,12 @@ EXCUSE = (
 
 
 def main() -> None:
+    # Guard the competition's gate: /output/entry.txt must be UTF-8 text of
+    # 1 to 140 characters, a single line, not only whitespace.
+    if not (1 <= len(EXCUSE) <= 140) or "\n" in EXCUSE or not EXCUSE.strip():
+        raise SystemExit(
+            "entry line must be a single non-blank line of 1-140 characters"
+        )
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.path.dirname(
         os.path.abspath(__file__)
     )
