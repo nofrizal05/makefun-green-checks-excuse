@@ -1,0 +1,1 @@
+All 412 tests passed, so the outage is clearly a user error: the users keep using the app instead of the test suite.
